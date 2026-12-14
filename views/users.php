@@ -1,6 +1,7 @@
 <?php
-require_once '../includes/auth.php';
-if (($_SESSION['user_role'] ?? '') !== 'admin') {
+require_once '../includes/auth_check.php';
+$roleActuel = $_SESSION['user_role'] ?? $_SESSION['role'] ?? ($_SESSION['user']['role'] ?? '');
+if ($roleActuel !== 'admin') {
     header('Location: dashboard.php');
     exit;
 }
@@ -17,7 +18,7 @@ if (isset($_GET['edit'])) {
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    if (!hash_equals($_SESSION['csrf'], $_POST['csrf'] ?? '')) die('CSRF invalide.');
+    if (!hash_equals($_SESSION['csrf'] ?? '', $_POST['csrf'] ?? '')) die('CSRF invalide.');
     $action = $_POST['action'] ?? '';
 
     if ($action === 'save') {
@@ -77,7 +78,7 @@ include '../includes/header.php';
     <?php if ($succes): ?><div style="background:#dcfce7; color:#15803d; padding:.8rem; border-radius:8px; margin-bottom:1rem;"><?= htmlspecialchars($succes) ?></div><?php endif; ?>
 
     <form method="POST" class="form-grid" style="align-items:end;">
-        <input type="hidden" name="csrf" value="<?= htmlspecialchars($_SESSION['csrf']) ?>">
+        <input type="hidden" name="csrf" value="<?= htmlspecialchars($_SESSION['csrf'] ?? '') ?>">
         <input type="hidden" name="action" value="save">
         <input type="hidden" name="id" value="<?= (int) ($edit['id'] ?? 0) ?>">
 
@@ -135,7 +136,7 @@ include '../includes/header.php';
 </div>
 
 <form id="formDelUser" method="POST" style="display:none;">
-    <input type="hidden" name="csrf" value="<?= htmlspecialchars($_SESSION['csrf']) ?>">
+    <input type="hidden" name="csrf" value="<?= htmlspecialchars($_SESSION['csrf'] ?? '') ?>">
     <input type="hidden" name="action" value="delete">
     <input type="hidden" name="id" id="delUserId">
 </form>

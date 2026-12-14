@@ -82,6 +82,7 @@ include '../includes/header.php';
         <table>
             <tr>
                 <th>Matricule</th>
+                <th>taona</th>
                 <th>Étudiant</th>
                 <th>Département & Parcours</th>
                 <th>Ville</th>
@@ -93,6 +94,7 @@ include '../includes/header.php';
                 <?php foreach ($etudiants as $e): ?>
                 <tr>
                     <td><span class="badge"><?= (int) $e['student_id'] ?></span></td>
+                     <td><span class="badge"><?= (int) $e['taona'] ?></span></td>
                     <td>
                         <div class="etu-cell">
                             <?php if (!empty($e['photo']) && is_file('../uploads/' . $e['photo'])): ?>
